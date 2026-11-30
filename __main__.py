@@ -3,7 +3,13 @@ import glob
 import os
 import pathlib
 import re
+import sys
 from datetime import datetime
+
+if sys.version_info < (3, 10):
+    sys.exit(f"iPhoneImport needs Python 3.10 or newer, but this is Python "
+             f"{sys.version_info.major}.{sys.version_info.minor}. "
+             f"Please install Python 3.10+ (see README.md).")
 
 import win32utils
 from win32utils import CopyParams
@@ -112,7 +118,9 @@ def main(args):
     else:
         print(f"Nothing to copy")
 
-    if len(imported_file_set) > 0:
+    if args.metadata_folder is None:
+        print("No --metadata-folder given, not writing the imported file list")
+    elif len(imported_file_set) > 0:
         write_imported_file_list_to_metadata_folder(args.metadata_folder, imported_file_set)
 
 
