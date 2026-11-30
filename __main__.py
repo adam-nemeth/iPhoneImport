@@ -56,7 +56,7 @@ def resolve_items_to_import(source_folder_absolute_display_name, source_shell_it
 
 def remove_prefix(str, prefix):
     if not str.startswith(prefix):
-        raise Exception(f"'{str}' should start with '{prefix}")
+        raise Exception(f"'{str}' should start with '{prefix}'")
     return str[len(prefix):]
 
 
@@ -64,16 +64,16 @@ def copy_using_windows_shell(shell_items_to_copy_by_target_path, destination_bas
     target_folder_shell_item_by_path = {}
     copy_params_list = []
     for destination_file_path in sorted(shell_items_to_copy_by_target_path.keys()):
-        desination_full_path = os.path.join(destination_base_path_str, destination_file_path)
-        desination_folder = os.path.dirname(desination_full_path)
-        desination_filename = os.path.basename(desination_full_path)
-        if desination_folder not in target_folder_shell_item_by_path:
-            pathlib.Path(desination_folder).mkdir(parents=True, exist_ok=True)
-            target_folder_shell_item = win32utils.get_shell_item_from_path(desination_folder)
-            target_folder_shell_item_by_path[desination_folder] = target_folder_shell_item
+        destination_full_path = os.path.join(destination_base_path_str, destination_file_path)
+        destination_folder = os.path.dirname(destination_full_path)
+        destination_filename = os.path.basename(destination_full_path)
+        if destination_folder not in target_folder_shell_item_by_path:
+            pathlib.Path(destination_folder).mkdir(parents=True, exist_ok=True)
+            target_folder_shell_item = win32utils.get_shell_item_from_path(destination_folder)
+            target_folder_shell_item_by_path[destination_folder] = target_folder_shell_item
         source_file_shell_item = shell_items_to_copy_by_target_path[destination_file_path]
-        copy_params = CopyParams(source_file_shell_item, target_folder_shell_item_by_path[desination_folder],
-                                 desination_filename)
+        copy_params = CopyParams(source_file_shell_item, target_folder_shell_item_by_path[destination_folder],
+                                 destination_filename)
         copy_params_list.append(copy_params)
     win32utils.copy_multiple_files(copy_params_list)
 
@@ -106,11 +106,11 @@ def main(args):
     print(f"Import {len(imported_file_set)} files")
 
     if args.skip_copy:
-        print(f"skip-copy mode, skipping copying")
+        print("skip-copy mode, skipping copying")
     elif len(shell_items_to_copy_by_target_path) > 0:
         copy_using_windows_shell(shell_items_to_copy_by_target_path, destination_path_str)
     else:
-        print(f"Nothing to copy")
+        print("Nothing to copy")
 
     if len(imported_file_set) > 0:
         write_imported_file_list_to_metadata_folder(args.metadata_folder, imported_file_set)
