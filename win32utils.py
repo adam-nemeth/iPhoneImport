@@ -63,18 +63,6 @@ def walk_dcim(shell_folder):
     return result
 
 
-def copy_single_file(sourcefile_shell_item, destination_folder_shell_item, target_filename):
-    print(
-        f"Copying '{get_absolute_name(sourcefile_shell_item)}' to '{get_absolute_name(destination_folder_shell_item)}'")
-
-    pfo = pythoncom.CoCreateInstance(shell.CLSID_FileOperation,
-                                     None,
-                                     pythoncom.CLSCTX_ALL,
-                                     shell.IID_IFileOperation)
-    pfo.CopyParams(sourcefile_shell_item, destination_folder_shell_item, target_filename)
-    pfo.PerformOperations()
-
-
 def copy_multiple_files(copy_params_list: list[CopyParams]):
     fileOperationObject = pythoncom.CoCreateInstance(shell.CLSID_FileOperation,
                                                      None,
@@ -86,13 +74,9 @@ def copy_multiple_files(copy_params_list: list[CopyParams]):
         print(f"Queuing copying '{src_str}' to '{dst_str}'")
         fileOperationObject.CopyItem(copy_params.sourcefile_shell_item, copy_params.destinationFolder_shell_item,
                                      copy_params.target_filename)
-    print(f"Running copy operations...")
+    print("Running copy operations...")
     fileOperationObject.PerformOperations()
 
 
 def get_absolute_name(shell_item):
     return shell_item.GetDisplayName(shellcon.SIGDN_DESKTOPABSOLUTEEDITING)
-
-
-def get_diplay_name(shell_item):
-    return shell_item.GetDisplayName(shellcon.SIGDN_NORMALDISPLAY)
