@@ -37,3 +37,14 @@ Copy **new** files from the phone to a folder (i.e. skip the ones already copied
 **Dry-run** mode: skip copying, write metadata only
 
     python C:\Scripts\iPhoneImport "This PC\Apple iPhone\Internal Storage" "C:\Pictures\iPhone\import" --metadata-folder d:\Pictures\iPhone\import\metadata --skip-copy
+
+## What gets copied, and how fast
+
+The script hands each file to Windows' own copy operation (the same one Explorer uses), so:
+
+- **Files are copied byte for byte.** Nothing is re-encoded, so HEIC, JPG, PNG and MOV files keep their format, and the
+  metadata stored inside them (date taken, GPS coordinates and altitude, camera and lens details) is kept as is.
+- **Speed is the same as copying in Explorer.** It is limited mainly by the total size of the files and the USB
+  connection, so there is no fixed time per item.
+- **The iPhone decides which format it hands over.** If *Settings > Photos > Transfer to Mac or PC* is set to
+  *Automatic*, the iPhone may convert HEIC photos to JPG on the fly. Set it to *Keep Originals* to get the original files.
